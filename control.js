@@ -1,73 +1,21 @@
-class Controls{
-    constructor(){
-        this.forward = false
-        this.right = false
-        this.left = false
-        this.reverse = false
-
-        this.#addKeyboardListners()
+class Controls {
+    constructor() {
+        const mapping = {ArrowUp:"forward", w:"forward", ArrowDown:"reverse", s:"reverse",
+            ArrowLeft:"left", a:"left", ArrowRight:"right", d:"right"};
+        const pressed = new Set();
+        const sync = () => {
+            for (const action of Object.values(mapping)) this[action] = false;
+            for (const key of pressed) this[mapping[key]] = true;
+        };
+        for (const event of ["keydown","keyup"]) {
+            window.addEventListener(event, e => {
+                if (!mapping[e.key] || e.target.tagName === "SELECT") return;
+                e.preventDefault();
+                if (event === "keydown") pressed.add(e.key);
+                else pressed.delete(e.key);
+                sync();
+            });
+        }
+        window.addEventListener("blur", () => { pressed.clear(); sync(); });
     }
-    #addKeyboardListners(){
-        document.addEventListener('keydown', (event) => {
-            switch(event.key){
-                case 'ArrowUp':
-                    this.forward = true
-                    break
-                case 'w':
-                    this.forward = true
-                    break
-                case 'ArrowRight':
-                    this.right = true
-                    break
-                case 'd':
-                    this.right = true
-                    break
-                case 'ArrowLeft':
-                    this.left = true
-                    break
-                case 'a':
-                    this.left = true
-                    break
-                case 'ArrowDown':
-                    this.reverse = true
-                    break
-                case 's':
-                    this.reverse = true
-                    break
-            }
-            console.table(this)
-        })
-        document.addEventListener('keyup', (event) => {
-            switch(event.key){
-                case 'ArrowUp':
-                    this.forward = false
-                    break
-                case 'w':
-                    this.forward = false
-                    break
-                    
-                case 'ArrowRight':
-                    this.right = false
-                    break
-                case 'd':
-                    this.right = false
-                    break
-                case 'ArrowLeft':
-                    this.left = false
-                    break
-                case 'a':
-                    this.left = false
-                    break
-                case 'ArrowDown':
-                    this.reverse = false
-                    break
-                case 's':
-                    this.reverse = false
-                    break
-            }
-            console.table(this)
-
-        })
-    }
-
 }

@@ -1,5 +1,5 @@
 class Car {
-    constructor(x, y, width, height, maxSpeed = 3) {
+    constructor(x, y, width, height, maxSpeed = 3, controls = new Controls()) {
         this.x = x;
         this.y = y;
         this.width = width;
@@ -13,7 +13,7 @@ class Car {
         this.damaged = false;
 
         this.sensor = new Sensor(this);
-        this.controls = new Controls();
+        this.controls = controls;
         this.polygon = this.#createPolygon();
     }
 

@@ -77,11 +77,16 @@ class Sensor {
             ctx.moveTo(this.rays[i][0].x, this.rays[i][0].y);
             ctx.lineTo(end.x, end.y);
 
+            ctx.strokeStyle = "#ffe18c";
+            ctx.stroke();
+
             // Ray from reading point to max ray tip (black)
             ctx.beginPath();
             ctx.lineWidth = 2;
             ctx.moveTo(this.rays[i][1].x, this.rays[i][1].y);
             ctx.lineTo(end.x, end.y);
+            ctx.strokeStyle = "#555";
+            ctx.stroke();
         }
     }
 }

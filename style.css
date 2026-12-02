@@ -1,9 +1,1 @@
-body{
-    margin:0;
-    background-color: darkgray;
-    overflow:hidden;
-    text-align: center;
-}
-#mainCanva{
-    background-color: lightgray;
-}
+*{box-sizing:border-box}body{margin:0;background:#14171b;color:#eee;font:17px/1.55 system-ui,sans-serif}main{max-width:920px;margin:auto;min-height:100vh;display:flex;align-items:center;justify-content:space-evenly;gap:32px;padding:28px}section{max-width:370px}h1{font-size:clamp(3rem,7vw,5rem);letter-spacing:-.07em;line-height:1;margin:0}p{color:#c8cbce}button,select{font:inherit;padding:8px 13px;border:1px solid #676b70;border-radius:6px;background:#252a30;color:white}#status{color:#ffbe97;font-weight:bold}canvas{width:min(300px,100%);height:auto;outline:1px solid #555}@media(max-width:650px){main{flex-direction:column;justify-content:start}section{width:100%}}
