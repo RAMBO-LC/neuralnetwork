@@ -1,5 +1,5 @@
 const mainCanvas = document.getElementById("mainCanva");
-
+// import {Car} from "./car.js"
 mainCanvas.width = 200;
 
 const ctx = mainCanvas.getContext("2d");
@@ -24,3 +24,9 @@ function animate() {
 
     requestAnimationFrame(animate);
 }
+
+// function collision_Pop(){
+//     if (car.damaged = true){
+//         console.log("collision")
+//     }
+// }
