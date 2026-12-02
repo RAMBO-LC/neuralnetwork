@@ -1,5 +1,18 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lane Lab · Neural driving simulator</title><link rel="stylesheet" href="style.css"></head>
-<body><main><section><h1>Lane Lab</h1><p>Watch a neural lane selector navigate eight rows of traffic, or drive the same course yourself.</p>
-<label>Driver <select><option value="auto">Autopilot</option><option value="manual">Manual</option></select></label><p id="status"></p><button id="pause">Pause</button> <button id="restart">Restart</button><p>Manual controls: arrow keys or WASD. Yellow rays show distance to the nearest surface.</p></section>
-<canvas width="300" height="540" aria-label="Three-lane driving simulation"></canvas></main>
-<script src="utils.js"></script><script src="road.js"></script><script src="control.js"></script><script src="sensor.js"></script><script src="car.js"></script><script src="network.js"></script><script src="main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not self driving car</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="mainCanva"></canvas>
+    <script src="utils.js"></script>
+    <script src="road.js"></script>
+    <script src="control.js"></script>
+    <script src="sensor.js"></script>
+    <script src="car.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
